@@ -71,7 +71,7 @@ def _root_entries_by_id(catalog: dict | None) -> dict[str, dict]:
     if not isinstance(catalog, dict):
         return {}
     out: dict[str, dict] = {}
-    for entry in catalog.get("resources") or []:
+    for entry in catalog.get("entries") or catalog.get("resources") or []:
         eid = str(entry.get("id") or "")
         if not eid or ":path:" in eid or entry.get("parent"):
             continue

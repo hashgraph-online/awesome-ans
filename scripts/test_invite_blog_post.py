@@ -58,9 +58,9 @@ def make_pr(**overrides):
 
 class AwesomeAnsInviteTest(unittest.TestCase):
     def test_owner_added_integration_sends_exact_prd_copy(self):
-        base_cat = {"resources": []}
+        base_cat = {"entries": []}
         head_cat = {
-            "resources": [
+            "entries": [
                 {
                     "id": "github:alice-dev/mcp-gateway",
                     "category": "integrations-and-gateways",
@@ -82,9 +82,9 @@ class AwesomeAnsInviteTest(unittest.TestCase):
         self.assertIn("https://ansinfo.ai/blog/submit/?repo=awesome-ans&pr=18", body)
 
     def test_curator_listing_different_owner_requires_confirmation(self):
-        base_cat = {"resources": []}
+        base_cat = {"entries": []}
         head_cat = {
-            "resources": [
+            "entries": [
                 {
                     "id": "github:acme-org/mcp-gateway",
                     "category": "integrations-and-gateways",
@@ -105,12 +105,12 @@ class AwesomeAnsInviteTest(unittest.TestCase):
         self.assertEqual(res2["status"], "sent")
 
     def test_skips_child_only_feed_churn_and_docs_category(self):
-        base_cat = {"resources": [{"id": "github:alice-dev/mcp", "category": "integrations-and-gateways"}]}
+        base_cat = {"entries": [{"id": "github:alice-dev/mcp", "category": "integrations-and-gateways"}]}
         for head_cat, files in [
             # Child link only
             (
                 {
-                    "resources": [
+                    "entries": [
                         {"id": "github:alice-dev/mcp", "category": "integrations-and-gateways"},
                         {"id": "github:alice-dev/mcp:path:examples/a", "parent": "github:alice-dev/mcp", "category": "examples-and-recipes"},
                     ]
@@ -119,12 +119,12 @@ class AwesomeAnsInviteTest(unittest.TestCase):
             ),
             # Feed-only churn (README untouched)
             (
-                {"resources": [{"id": "github:alice-dev/new", "category": "integrations-and-gateways"}]},
+                {"entries": [{"id": "github:alice-dev/new", "category": "integrations-and-gateways"}]},
                 [{"filename": "catalog.json"}],
             ),
             # Non-implementation category (project-and-community)
             (
-                {"resources": [{"id": "github:alice-dev/notes", "category": "project-and-community"}]},
+                {"entries": [{"id": "github:alice-dev/notes", "category": "project-and-community"}]},
                 [{"filename": "README.md"}, {"filename": "catalog.json"}],
             ),
         ]:
